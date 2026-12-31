@@ -60,6 +60,15 @@ body.mode-gosuranger .hint-pill{background:rgba(255,255,255,.18);color:#fff;bord
 @keyframes confettiFall{to{transform:translate(var(--drift),108vh) rotate(720deg);opacity:.9}}
 .burst-item{z-index:65;animation:burst 1.5s cubic-bezier(.15,.85,.35,1) forwards}
 @keyframes burst{70%{opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(360deg);opacity:0}}
+
+#sceneAkeome.show .stage-wrap{animation:akeomeSway 2.6s ease-in-out infinite;transform-origin:center bottom}
+@keyframes akeomeSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-6px)}}
+#sceneSame.show .stage-wrap{animation:sameSwim 3.2s ease-in-out infinite;transform-origin:center center}
+@keyframes sameSwim{0%{transform:translate(0,0) rotate(-1.5deg)}25%{transform:translate(6px,-8px) rotate(1.5deg)}50%{transform:translate(0,-12px) rotate(-1deg)}75%{transform:translate(-6px,-5px) rotate(2deg)}100%{transform:translate(0,0) rotate(-1.5deg)}}
+#sceneGosuranger.show .stage-wrap{animation:gosuBounce 1.8s ease-in-out infinite}
+@keyframes gosuBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.stage-wrap.happy{animation:happyJump .45s cubic-bezier(.2,1.6,.35,1) !important}
+@keyframes happyJump{0%{transform:scale(1) translateY(0)}35%{transform:scale(1.06,.94) translateY(6px)}65%{transform:scale(.97,1.05) translateY(-16px)}100%{transform:scale(1) translateY(0)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
@@ -174,6 +183,7 @@ function resetLock() {
 $("passInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
 
 function triggerAkeome() {
+  const w1=document.querySelector("#sceneAkeome .stage-wrap");w1.classList.remove("happy");void w1.offsetWidth;w1.classList.add("happy");
   $("ojuRing").style.display = "none";
   showBigPop("あけましておめでとう！", "今年もよろしく<br>おねがいします");
   burstIcons(["✨", "🎍", "🍱", "🌸", "🎉", "⭐", "🦈", "🐦"], 36);
@@ -206,6 +216,7 @@ function tapGosu(btn, name, line, leftPct, topPct, tailPct) {
   }
 }
 function triggerSame() {
+  const w2=document.querySelector("#sceneSame .stage-wrap");w2.classList.remove("happy");void w2.offsetWidth;w2.classList.add("happy");
   showBigPop("🧧 あけましておめでとう！ 🧧", "今年もよろしくおねがいします!");
   burstIcons(["🦈", "✨", "🧧", "💙", "🎉"], 36);
   rainConfetti(["🦈", "✨", "🎊", "💙", "🫧", "🎉"], 42);
